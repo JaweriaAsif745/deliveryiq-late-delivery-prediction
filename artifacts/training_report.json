@@ -1,0 +1,104 @@
+{
+  "dataset_rows": 300,
+  "target": "is_late",
+  "safe_features": [
+    "distance_km",
+    "item_count",
+    "estimated_prep_mins",
+    "estimated_total_mins",
+    "is_rainy",
+    "is_peak_hour"
+  ],
+  "rejected_columns": {
+    "order_id": "identifier, not a predictive feature",
+    "actual_prep_mins": "known only after checkout; future information",
+    "delivery_mins": "observed after delivery; direct target leakage"
+  },
+  "split": {
+    "train": 180,
+    "validation": 60,
+    "test": 60,
+    "random_state": 42,
+    "strategy": "stratified 60/20/20"
+  },
+  "threshold": 0.35,
+  "winner": "RandomForest_200",
+  "validation_comparison": [
+    {
+      "model": "DummyClassifier",
+      "accuracy": 0.8833333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tn": 53,
+      "fp": 0,
+      "fn": 7,
+      "tp": 0
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy": 0.7666666666666667,
+      "precision": 0.3157894736842105,
+      "recall": 0.8571428571428571,
+      "f1": 0.46153846153846156,
+      "tn": 40,
+      "fp": 13,
+      "fn": 1,
+      "tp": 6
+    },
+    {
+      "model": "DecisionTree_depth3",
+      "accuracy": 0.8,
+      "precision": 0.3333333333333333,
+      "recall": 0.7142857142857143,
+      "f1": 0.45454545454545453,
+      "tn": 43,
+      "fp": 10,
+      "fn": 2,
+      "tp": 5
+    },
+    {
+      "model": "RandomForest_200",
+      "accuracy": 0.7833333333333333,
+      "precision": 0.3333333333333333,
+      "recall": 0.8571428571428571,
+      "f1": 0.48,
+      "tn": 41,
+      "fp": 12,
+      "fn": 1,
+      "tp": 6
+    }
+  ],
+  "test_metrics": {
+    "accuracy": 0.8166666666666667,
+    "precision": 0.35714285714285715,
+    "recall": 0.7142857142857143,
+    "f1": 0.47619047619047616,
+    "tn": 44,
+    "fp": 9,
+    "fn": 2,
+    "tp": 5
+  },
+  "validation_false_positive_examples": [
+    {
+      "row_index": 276,
+      "actual": 0,
+      "predicted": 1,
+      "prob_late": 0.36427607954370417
+    },
+    {
+      "row_index": 42,
+      "actual": 0,
+      "predicted": 1,
+      "prob_late": 0.3546989077697611
+    }
+  ],
+  "validation_false_negative_examples": [
+    {
+      "row_index": 239,
+      "actual": 1,
+      "predicted": 0,
+      "prob_late": 0.23925711414730458
+    }
+  ]
+}
